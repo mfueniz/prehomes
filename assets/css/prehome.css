@@ -1,0 +1,356 @@
+/* ==========================================================================
+   Prehomes · Universidad de los Andes
+   Hoja de estilos compartida por todas las prehomes.
+
+   Las medidas vienen del diseño a 1920 × 1080 y se escriben en «unidades de
+   diseño»: calc(120 * var(--u)) equivale a 120 px del diseño. --u cambia
+   según la pantalla (ver secciones 2 y 7), así todo escala en proporción.
+
+   1. Tokens
+   2. Base
+   3. Layout (móvil primero)
+   4. Columna lateral: logo y enlaces
+   5. Contenido: título, texto y botones
+   6. Temas de color
+   7. Escritorio y tablets en horizontal
+   8. Efecto de entrada
+   ========================================================================== */
+
+
+/* 1. Tokens
+   ------------------------------------------------------------------------ */
+
+:root {
+  --color-azul: #243746;
+  --color-rojo: #8a021b;
+  --color-beige: #d6d1ca;
+  --color-blanco: #fff;
+
+  --font-family: "DM Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+
+  --icon-arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='3.2'%3E%3Cpath d='M3 1.6h19.4V21M22.4 1.6 1.2 22.8'/%3E%3C/svg%3E");
+}
+
+
+/* 2. Base
+   ------------------------------------------------------------------------ */
+
+body {
+  margin: 0;
+}
+
+.prehome,
+.prehome *,
+.prehome *::before,
+.prehome *::after {
+  box-sizing: border-box;
+}
+
+.prehome {
+  /* Móvil: --u depende del ancho útil para que el título quepa en una línea. */
+  --gutter: clamp(1.25rem, 5vw, 3rem);
+  --u: min((100vw - 2 * var(--gutter)) / 880, 0.7px);
+
+  display: flex;
+  flex-direction: column;
+  min-height: 100svh;
+  font-family: var(--font-family);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* :where() deja estas reglas sin especificidad: cualquier clase las pisa. */
+:where(.prehome) img {
+  display: block;
+  height: auto;
+}
+
+:where(.prehome) a {
+  color: inherit;
+}
+
+
+/* 3. Layout (móvil primero)
+   ------------------------------------------------------------------------ */
+
+.prehome__aside {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  padding: 1.25rem var(--gutter);
+}
+
+.prehome__main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: clamp(3rem, 12vw, 6rem) var(--gutter);
+  color: var(--ink);
+  background-position: right center;
+  background-size: cover;
+  background-repeat: no-repeat;
+}
+
+
+/* 4. Columna lateral: logo y enlaces
+   ------------------------------------------------------------------------ */
+
+.prehome__logo {
+  --logo-width: max(9rem, 342 * var(--u)); /* ancho visible del logo */
+
+  display: block;
+  flex-shrink: 0;
+}
+
+/* El PNG trae un margen transparente alrededor (≈ 8,7 % a los lados y
+   13,9 % arriba y abajo). Lo compensamos para alinear el sello con el texto. */
+.prehome__logo img {
+  width: calc(var(--logo-width) * 1.2115);
+  max-width: none;
+  margin: calc(var(--logo-width) * -0.0874) calc(var(--logo-width) * -0.1057);
+}
+
+.prehome__nav {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: calc(19 * var(--u));
+  font-size: max(1rem, 40 * var(--u));
+  line-height: 1.3;
+}
+
+.prehome__nav-link {
+  text-decoration: none;
+  text-decoration-thickness: 0.05em;
+  text-underline-offset: 0.2em;
+}
+
+.prehome__nav-link:hover {
+  text-decoration-line: underline;
+}
+
+.prehome__nav-link--home {
+  font-weight: 600;
+}
+
+/* Flecha ↗ para los enlaces a otros sitios. Toma el color del texto. */
+.prehome__nav-link--external::after {
+  content: "";
+  display: inline-block;
+  width: 0.55em;
+  height: 0.55em;
+  margin-left: 0.3em;
+  vertical-align: 0.075em;
+  background-color: currentColor;
+  mask: var(--icon-arrow) center / contain no-repeat;
+  transition: transform 0.4s var(--ease-out);
+}
+
+.prehome__nav-link--external:hover::after {
+  transform: translate(0.1em, -0.1em);
+}
+
+.prehome__logo:focus-visible,
+.prehome__nav-link:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 4px;
+}
+
+
+/* 5. Contenido: título, texto y botones
+   ------------------------------------------------------------------------ */
+
+/* Cada <span> es una línea del título y entra por separado. Es flex para
+   que los márgenes negativos de la regla siguiente no colapsen. */
+.prehome__title {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  font-size: calc(120 * var(--u));
+  font-weight: 600;
+  line-height: 0.92;
+  text-wrap: balance;
+}
+
+/* Aire extra (sin mover nada) para que acentos y descendentes no se
+   recorten durante el barrido de entrada. */
+.prehome__title > span {
+  padding-block: 0.15em;
+  margin-block: -0.15em;
+}
+
+.prehome__text {
+  max-width: 21.5em;
+  margin: calc(80 * var(--u)) 0 0;
+  font-size: max(1rem, 36 * var(--u));
+  line-height: 1.3;
+  text-wrap: pretty;
+}
+
+.prehome__actions {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: max(0.75rem, 40 * var(--u));
+  margin-top: calc(94 * var(--u));
+}
+
+.prehome__button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: min(100%, max(22rem, 535 * var(--u)));
+  min-height: max(3.25rem, 85 * var(--u));
+  padding: 0.5em 1em;
+  border: max(1.5px, 2 * var(--u)) solid var(--ink);
+  border-radius: 100vmax;
+  background-color: var(--ink);
+  color: var(--ink-contrast);
+  font-size: max(1rem, 32 * var(--u));
+  font-weight: 600;
+  line-height: 1.2;
+  text-align: center;
+  text-decoration: none;
+  transition:
+    background-color 0.35s var(--ease-out),
+    color 0.35s var(--ease-out);
+}
+
+/* Al pasar el cursor, los botones intercambian relleno y contorno. */
+.prehome__button:hover,
+.prehome__button--outline {
+  background-color: transparent;
+  color: var(--ink);
+}
+
+.prehome__button--outline:hover {
+  background-color: var(--ink);
+  color: var(--ink-contrast);
+}
+
+.prehome__button:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 4px;
+}
+
+
+/* 6. Temas de color
+   Columna lateral: --rojo, --azul, --beige
+   Contenido:       --rojo, --blanco, --azul (mismos nombres que los fondos)
+   --ink es el color del texto y --ink-contrast el del texto del botón.
+   ------------------------------------------------------------------------ */
+
+.prehome__aside--rojo {
+  background-color: var(--color-rojo);
+  color: var(--color-blanco);
+}
+
+.prehome__aside--azul {
+  background-color: var(--color-azul);
+  color: var(--color-blanco);
+}
+
+.prehome__aside--beige {
+  background-color: var(--color-beige);
+  color: var(--color-azul);
+}
+
+/* El degradado de respaldo se ve mientras carga la imagen de fondo. */
+.prehome__main--rojo {
+  --ink: var(--color-blanco);
+  --ink-contrast: var(--color-azul);
+  background-image:
+    url("https://www.uandes.cl/wp-content/uploads/2026/12/fondo_rojo.png"),
+    linear-gradient(#cf001a, #a50014);
+}
+
+.prehome__main--blanco {
+  --ink: var(--color-azul);
+  --ink-contrast: var(--color-blanco);
+  background-image:
+    url("https://www.uandes.cl/wp-content/uploads/2026/12/fondo_blanco.png"),
+    linear-gradient(#fbf9f9, #e1dfd9);
+}
+
+.prehome__main--azul {
+  --ink: var(--color-blanco);
+  --ink-contrast: var(--color-azul);
+  background-image:
+    url("https://www.uandes.cl/wp-content/uploads/2026/12/fondo_azul.png"),
+    linear-gradient(#748391, #24282c);
+}
+
+
+/* 7. Escritorio y tablets en horizontal
+   ------------------------------------------------------------------------ */
+
+@media (min-width: 56.25em) and (orientation: landscape) {
+  .prehome {
+    /* 1u = 1 px del diseño en una pantalla de 1920 px. Se reduce también en
+       ventanas bajas para que todo quepa, y nunca supera el diseño original. */
+    --u: min(100vw / 1920, 100svh / 960, 1px);
+
+    /* En pantallas más anchas que el diseño, el contenido queda centrado y
+       los fondos se estiran hasta los bordes. */
+    --bleed: max(0px, (100vw - 1920 * var(--u)) / 2);
+
+    display: grid;
+    grid-template-columns: calc(var(--bleed) + 602 * var(--u)) 1fr;
+  }
+
+  .prehome__aside {
+    flex-direction: column;
+    align-items: flex-start;
+    padding:
+      calc(95 * var(--u))
+      calc(77 * var(--u))
+      calc(57 * var(--u))
+      calc(var(--bleed) + 77 * var(--u));
+  }
+
+  /* Más aire arriba que abajo: el bloque queda apenas bajo el centro,
+     como en el diseño. */
+  .prehome__main {
+    padding:
+      calc(140 * var(--u))
+      calc(var(--bleed) + 107 * var(--u))
+      calc(47 * var(--u))
+      calc(107 * var(--u));
+  }
+}
+
+
+/* 8. Efecto de entrada
+   Lo activa assets/js/prehome.js. Sin JavaScript, o si el sistema pide
+   reducir el movimiento, el contenido se muestra tal cual.
+   ------------------------------------------------------------------------ */
+
+.has-reveal:not(.is-revealed) [data-reveal] {
+  opacity: 0;
+}
+
+/* Barrido: una máscara con borde difuminado recorre el elemento de
+   izquierda a derecha mientras aparece y se desliza unos píxeles. */
+.is-revealed [data-reveal] {
+  mask-image: linear-gradient(to right, #000 33.3%, transparent 50%);
+  mask-size: 300% 100%;
+  mask-repeat: no-repeat;
+  animation: prehome-reveal 1.4s var(--ease-out) var(--reveal-delay, 0s) backwards;
+}
+
+@keyframes prehome-reveal {
+  from {
+    opacity: 0;
+    transform: translateX(-1.25rem);
+    mask-position: 100% 0;
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+    mask-position: 0 0;
+  }
+}
