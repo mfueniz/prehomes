@@ -33,9 +33,32 @@ tipografía (DM Sans) desde Google Fonts.
       <a class="prehome__button">Botón principal</a>
       <a class="prehome__button prehome__button--outline">Botón secundario</a>
     </div>
+    <a class="prehome__close" aria-label="Cerrar"></a>
   </main>
 </div>
 ```
+
+## Enlaces
+
+Las prehomes se muestran como popup (dentro de un iframe), así que cada enlace
+indica dónde abrir:
+
+| Enlace                    | Destino                                                  | Abre en                                    |
+| ------------------------- | -------------------------------------------------------- | ------------------------------------------ |
+| Logo, `uandes.cl` y la X  | `https://www.uandes.cl/?source=%E2%80%9Dcerrar%E2%80%9D` | la misma ventana (`target="_top"`)          |
+| admisión                  | `https://admision.uandes.cl/`                            | pestaña nueva (`target="_blank"`)           |
+| postgrados                | `https://postgrados.uandes.cl/`                          | pestaña nueva (`target="_blank"`)           |
+
+`target="_top"` hace que el enlace abra en la página completa y no dentro del
+popup. Todos los enlaces llevan además `utm_source=prehome` para Analytics.
+
+Al agregar un enlace nuevo:
+
+- A `www.uandes.cl`: `target="_top"`.
+- A otro sitio: `target="_blank" rel="noopener"` y la clase
+  `prehome__nav-link--external` si debe mostrar la flecha ↗.
+- Siempre con `?utm_source=prehome` (o `&amp;utm_source=prehome` si la URL ya
+  tiene parámetros).
 
 ### Temas de color
 
@@ -45,7 +68,8 @@ tipografía (DM Sans) desde Google Fonts.
 | Contenido (fondo) | `prehome__main--rojo`, `--blanco`, `--azul`          |
 
 Se pueden combinar libremente. Con `prehome__aside--beige` se usa el logo azul;
-con los demás, el logo blanco.
+con los demás, el logo blanco. La X toma sola el color que contrasta con el
+fondo del contenido.
 
 ### Efecto de entrada
 
@@ -65,8 +89,8 @@ muestra sin animación.
 
 ## Pendientes
 
-Estos enlaces están como `#` hasta tener la URL definitiva (marcados con un
-comentario `<!-- Pendiente -->` en el HTML):
-
-- «Revisa tus resultados» (matrícula y postulación)
-- «Simula con tus puntajes PAES» (semana del postulante)
+Los botones del contenido están como `#` hasta tener las URL definitivas
+(marcados con `<!-- Pendiente -->` en el HTML). Mientras tanto no llevan
+`target`: con `target="_top"`, un `#` cargaría el propio HTML del popup en la
+página completa. Al poner cada URL, agregar `target` y `utm_source` según la
+sección Enlaces.

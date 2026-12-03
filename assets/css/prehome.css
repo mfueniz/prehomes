@@ -10,7 +10,7 @@
    2. Base
    3. Layout (móvil primero)
    4. Columna lateral: logo y enlaces
-   5. Contenido: título, texto y botones
+   5. Contenido: título, texto, botones y cierre
    6. Temas de color
    7. Escritorio y tablets en horizontal
    8. Efecto de entrada
@@ -83,6 +83,7 @@ body {
 }
 
 .prehome__main {
+  position: relative;
   flex: 1;
   display: flex;
   flex-direction: column;
@@ -160,7 +161,7 @@ body {
 }
 
 
-/* 5. Contenido: título, texto y botones
+/* 5. Contenido: título, texto, botones y cierre
    ------------------------------------------------------------------------ */
 
 /* Cada <span> es una línea del título y entra por separado. Es flex para
@@ -236,11 +237,36 @@ body {
   outline-offset: 4px;
 }
 
+/* X de cierre, arriba a la derecha. El ícono lo define el tema (sección 6).
+   --hit agranda el área clicable sin cambiar el tamaño visible. */
+.prehome__close {
+  --size: max(1.5rem, 42 * var(--u));
+  --hit: 0.625rem;
+
+  position: absolute;
+  top: calc(1rem - var(--hit));
+  right: calc(var(--gutter) - var(--hit));
+  width: calc(var(--size) + 2 * var(--hit));
+  aspect-ratio: 1;
+  background: var(--close-icon) center / var(--size) no-repeat;
+  transition: transform 0.5s var(--ease-out);
+}
+
+.prehome__close:hover {
+  transform: rotate(90deg);
+}
+
+.prehome__close:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 0;
+}
+
 
 /* 6. Temas de color
    Columna lateral: --rojo, --azul, --beige
    Contenido:       --rojo, --blanco, --azul (mismos nombres que los fondos)
-   --ink es el color del texto y --ink-contrast el del texto del botón.
+   --ink es el color del texto, --ink-contrast el del texto del botón y
+   --close-icon la X que contrasta con el fondo.
    ------------------------------------------------------------------------ */
 
 .prehome__aside--rojo {
@@ -262,6 +288,7 @@ body {
 .prehome__main--rojo {
   --ink: var(--color-blanco);
   --ink-contrast: var(--color-azul);
+  --close-icon: url("https://www.uandes.cl/wp-content/uploads/2026/12/cerrar_blanco.png");
   background-image:
     url("https://www.uandes.cl/wp-content/uploads/2026/12/fondo_rojo.png"),
     linear-gradient(#cf001a, #a50014);
@@ -270,6 +297,7 @@ body {
 .prehome__main--blanco {
   --ink: var(--color-azul);
   --ink-contrast: var(--color-blanco);
+  --close-icon: url("https://www.uandes.cl/wp-content/uploads/2026/12/cerrar.png");
   background-image:
     url("https://www.uandes.cl/wp-content/uploads/2026/12/fondo_blanco.png"),
     linear-gradient(#fbf9f9, #e1dfd9);
@@ -278,6 +306,7 @@ body {
 .prehome__main--azul {
   --ink: var(--color-blanco);
   --ink-contrast: var(--color-azul);
+  --close-icon: url("https://www.uandes.cl/wp-content/uploads/2026/12/cerrar_blanco.png");
   background-image:
     url("https://www.uandes.cl/wp-content/uploads/2026/12/fondo_azul.png"),
     linear-gradient(#748391, #24282c);
@@ -319,6 +348,11 @@ body {
       calc(var(--bleed) + 107 * var(--u))
       calc(47 * var(--u))
       calc(107 * var(--u));
+  }
+
+  .prehome__close {
+    top: calc(83 * var(--u) - var(--hit));
+    right: calc(var(--bleed) + 85 * var(--u) - var(--hit));
   }
 }
 
