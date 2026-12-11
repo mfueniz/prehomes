@@ -6,16 +6,30 @@ independiente y todas comparten la misma hoja de estilos y el mismo script.
 ```
 prehomes/
 ├── admision-2027.html
-├── proceso-de-matricula.html
-├── proceso-de-postulacion.html
 ├── semana-del-postulante.html
+├── proceso-de-postulacion.html   ← «Resultados de selección»
+├── proceso-de-matricula.html
+├── listas-de-espera.html
+├── repostulacion.html
 └── assets/
     ├── css/prehome.css   ← estilos compartidos
-    └── js/prehome.js     ← efecto de entrada (barrido + desvanecido)
+    ├── js/prehome.js     ← efecto de entrada (barrido + desvanecido)
+    └── img/              ← fondos SVG (rojo, blanco y azul)
 ```
 
-Los logos y fondos se cargan desde `www.uandes.cl/wp-content/uploads/` y la
-tipografía (DM Sans) desde Google Fonts.
+Hay que subir la carpeta completa, manteniendo la estructura: los HTML cargan
+`assets/` con rutas relativas. Los logos y la X se cargan desde
+`www.uandes.cl/wp-content/uploads/`, y la tipografía (DM Sans), desde Google
+Fonts.
+
+| Página                    | Columna lateral | Contenido | Botones |
+| ------------------------- | --------------- | --------- | ------- |
+| Admisión 2027             | rojo            | rojo      | 1       |
+| Semana del postulante     | azul            | azul      | 2       |
+| Resultados de selección   | beige           | blanco    | 2       |
+| Proceso de matrícula      | azul            | blanco    | 2       |
+| Listas de espera          | rojo            | rojo      | 2       |
+| Repostulación             | beige           | blanco    | 3       |
 
 ## Estructura de una página
 
@@ -37,6 +51,9 @@ tipografía (DM Sans) desde Google Fonts.
   </main>
 </div>
 ```
+
+Con tres botones, `prehome__actions--grid` los ordena en dos columnas en
+escritorio para que todo quepa en una pantalla. En móviles siguen apilados.
 
 ## Enlaces
 
@@ -68,8 +85,8 @@ Al agregar un enlace nuevo:
 | Contenido (fondo) | `prehome__main--rojo`, `--blanco`, `--azul`          |
 
 Se pueden combinar libremente. Con `prehome__aside--beige` se usa el logo azul;
-con los demás, el logo blanco. La X toma sola el color que contrasta con el
-fondo del contenido.
+con los demás, el logo blanco. La X y el fondo SVG los elige el tema del
+contenido.
 
 ### Efecto de entrada
 

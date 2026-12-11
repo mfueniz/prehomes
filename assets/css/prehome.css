@@ -290,8 +290,8 @@ body {
   --ink-contrast: var(--color-azul);
   --close-icon: url("https://www.uandes.cl/wp-content/uploads/2026/12/cerrar_blanco.png");
   background-image:
-    url("https://www.uandes.cl/wp-content/uploads/2026/12/fondo_rojo.png"),
-    linear-gradient(#cf001a, #a50014);
+    url("../img/fondo-rojo.svg"),
+    linear-gradient(#d0011a, #a60115);
 }
 
 .prehome__main--blanco {
@@ -299,8 +299,8 @@ body {
   --ink-contrast: var(--color-blanco);
   --close-icon: url("https://www.uandes.cl/wp-content/uploads/2026/12/cerrar.png");
   background-image:
-    url("https://www.uandes.cl/wp-content/uploads/2026/12/fondo_blanco.png"),
-    linear-gradient(#fbf9f9, #e1dfd9);
+    url("../img/fondo-blanco.svg"),
+    linear-gradient(#fbfafa, #e2dfda);
 }
 
 .prehome__main--azul {
@@ -308,8 +308,8 @@ body {
   --ink-contrast: var(--color-azul);
   --close-icon: url("https://www.uandes.cl/wp-content/uploads/2026/12/cerrar_blanco.png");
   background-image:
-    url("https://www.uandes.cl/wp-content/uploads/2026/12/fondo_azul.png"),
-    linear-gradient(#748391, #24282c);
+    url("../img/fondo-azul.svg"),
+    linear-gradient(#758492, #23282c);
 }
 
 
@@ -320,7 +320,7 @@ body {
   .prehome {
     /* 1u = 1 px del diseño en una pantalla de 1920 px. Se reduce también en
        ventanas bajas para que todo quepa, y nunca supera el diseño original. */
-    --u: min(100vw / 1920, 100svh / 960, 1px);
+    --u: min(100vw / 1920, 100svh / 1000, 1px);
 
     /* En pantallas más anchas que el diseño, el contenido queda centrado y
        los fondos se estiran hasta los bordes. */
@@ -353,6 +353,12 @@ body {
   .prehome__close {
     top: calc(83 * var(--u) - var(--hit));
     right: calc(var(--bleed) + 85 * var(--u) - var(--hit));
+  }
+
+  /* Con tres botones: dos columnas, para que todo quepa en una pantalla. */
+  .prehome__actions--grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, calc(535 * var(--u))));
   }
 }
 
