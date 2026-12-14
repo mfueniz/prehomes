@@ -67,15 +67,17 @@ indica dónde abrir:
 | postgrados                | `https://postgrados.uandes.cl/`                          | pestaña nueva (`target="_blank"`)           |
 
 `target="_top"` hace que el enlace abra en la página completa y no dentro del
-popup. Todos los enlaces llevan además `utm_source=prehome` para Analytics.
+popup. Todos los enlaces llevan además `utm_source=prehome` para Analytics,
+menos los de cierre (logo, `uandes.cl` y la X), que ya se miden con
+`source="cerrar"`.
 
 Al agregar un enlace nuevo:
 
 - A `www.uandes.cl`: `target="_top"`.
 - A otro sitio: `target="_blank" rel="noopener"` y la clase
   `prehome__nav-link--external` si debe mostrar la flecha ↗.
-- Siempre con `?utm_source=prehome` (o `&amp;utm_source=prehome` si la URL ya
-  tiene parámetros).
+- Con `?utm_source=prehome` (o `&amp;utm_source=prehome` si la URL ya tiene
+  parámetros), salvo los enlaces de cierre.
 
 ### Temas de color
 
