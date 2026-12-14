@@ -51,6 +51,7 @@ body {
   /* Móvil: --u depende del ancho útil para que el título quepa en una línea. */
   --gutter: clamp(1.25rem, 5vw, 3rem);
   --u: min((100vw - 2 * var(--gutter)) / 880, 0.7px);
+  --nav-size: max(1rem, 40 * var(--u));
 
   display: flex;
   flex-direction: column;
@@ -119,7 +120,7 @@ body {
   flex-direction: column;
   align-items: flex-start;
   gap: calc(19 * var(--u));
-  font-size: max(1rem, 40 * var(--u));
+  font-size: var(--nav-size);
   line-height: 1.3;
 }
 
@@ -326,6 +327,10 @@ body {
        los fondos se estiran hasta los bordes. */
     --bleed: max(0px, (100vw - 1920 * var(--u)) / 2);
 
+    /* Margen inferior común: el último botón termina en la misma línea que
+       el último enlace del menú lateral. */
+    --bottom: calc(57 * var(--u));
+
     display: grid;
     grid-template-columns: calc(var(--bleed) + 602 * var(--u)) 1fr;
   }
@@ -336,17 +341,20 @@ body {
     padding:
       calc(95 * var(--u))
       calc(77 * var(--u))
-      calc(57 * var(--u))
+      var(--bottom)
       calc(var(--bleed) + 77 * var(--u));
   }
 
-  /* Más aire arriba que abajo: el bloque queda apenas bajo el centro,
-     como en el diseño. */
+  /* El contenido baja completo y conserva sus distancias internas.
+     Abajo se suma la distancia entre la base de la línea y la línea de base
+     del texto (0.31em en DM Sans con line-height 1.3): así el borde inferior
+     del último botón coincide con la base de las letras de «postgrados». */
   .prehome__main {
+    justify-content: flex-end;
     padding:
-      calc(140 * var(--u))
+      calc(120 * var(--u))
       calc(var(--bleed) + 107 * var(--u))
-      calc(47 * var(--u))
+      calc(var(--bottom) + 0.31 * var(--nav-size))
       calc(107 * var(--u));
   }
 

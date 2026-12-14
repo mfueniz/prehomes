@@ -99,6 +99,8 @@ muestra sin animación.
 
 - **Escritorio y tablets en horizontal:** se replica el diseño de 1920 × 1080 y
   todo escala en proporción. En ventanas bajas también se reduce para que quepa.
+  El contenido va anclado abajo: el borde inferior del último botón queda en la
+  línea de base de «postgrados», el último enlace del menú lateral.
 - **Pantallas más anchas que 1920 px:** el contenido queda centrado con su
   tamaño original y los fondos siguen hasta los bordes.
 - **Móviles y tablets en vertical:** el logo y los enlaces pasan a una franja
