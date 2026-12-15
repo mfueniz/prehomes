@@ -65,6 +65,17 @@ indica dónde abrir:
 | Logo, `uandes.cl` y la X  | `https://www.uandes.cl/?source=%E2%80%9Dcerrar%E2%80%9D` | la misma ventana (`target="_top"`)          |
 | admisión                  | `https://admision.uandes.cl/`                            | pestaña nueva (`target="_blank"`)           |
 | postgrados                | `https://postgrados.uandes.cl/`                          | pestaña nueva (`target="_blank"`)           |
+| Botones del contenido     | ver tabla siguiente                                      | pestaña nueva (`target="_blank"`)           |
+
+Cada botón lleva siempre al mismo destino, en cualquier página donde aparezca:
+
+| Botón                     | Destino                                                  |
+| ------------------------- | -------------------------------------------------------- |
+| Ir a la web de admisión   | `https://admision.uandes.cl/`                            |
+| Revisa tus resultados     | `https://webapp.uandes.cl/convocados/`                   |
+| ¿Cómo me matriculo?       | `https://admision.uandes.cl/matricula-2027`              |
+| Lista de espera           | `https://admision.uandes.cl/matricula-2027/lista-de-espera` |
+| Repostulación             | `https://admision.uandes.cl/matricula-2027/repostulacion` |
 
 `target="_top"` hace que el enlace abra en la página completa y no dentro del
 popup. Todos los enlaces llevan además `utm_source=prehome` para Analytics,
@@ -110,8 +121,9 @@ muestra sin animación.
 
 ## Pendientes
 
-Los botones del contenido están como `#` hasta tener las URL definitivas
-(marcados con `<!-- Pendiente -->` en el HTML). Mientras tanto no llevan
-`target`: con `target="_top"`, un `#` cargaría el propio HTML del popup en la
-página completa. Al poner cada URL, agregar `target` y `utm_source` según la
-sección Enlaces.
+Los botones de `semana-del-postulante.html` («Simula con tus puntajes PAES» y
+«Obtener asesoría») siguen como `#` hasta tener las URL definitivas (marcados
+con `<!-- Pendiente -->` en el HTML). Mientras tanto no llevan `target`: con
+`target="_top"`, un `#` cargaría el propio HTML del popup en la página
+completa. Al poner cada URL, agregar `target` y `utm_source` según la sección
+Enlaces.
